@@ -1,14 +1,26 @@
 import { QUESTIONS } from "@/lib/questions";
 
-const UUID_V4_LIKE_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const UNIT_SEPARATOR_CODE = 31;
+const DELETE_CODE = 127;
 
-export function isValidResultId(value: string) {
-  return UUID_V4_LIKE_PATTERN.test(value);
+// 制御文字 (U+0000〜U+001F と U+007F) を取り除く。
+// 正規表現に生の制御文字を書くとエディタや差分で読めなくなるため、コードポイントで判定する
+function stripControlCharacters(value: string) {
+  let result = "";
+
+  for (const character of value) {
+    const code = character.codePointAt(0) ?? 0;
+
+    if (code > UNIT_SEPARATOR_CODE && code !== DELETE_CODE) {
+      result += character;
+    }
+  }
+
+  return result;
 }
 
 export function sanitizeName(value: string) {
-  return value.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, 24);
+  return stripControlCharacters(value).trim().slice(0, 24);
 }
 
 export function isAllowedOrigin(request: Request) {

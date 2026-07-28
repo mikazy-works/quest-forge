@@ -337,7 +337,6 @@ export function diagnoseAdventureProfile(name: string, answers: number[]): Diagn
     : deriveSpecialMove(jobName, element, scores);
 
   return {
-    id: "",
     created_at: new Date().toISOString(),
     name,
     job_name: jobName,

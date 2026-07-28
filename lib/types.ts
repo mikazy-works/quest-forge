@@ -28,7 +28,6 @@ export type DiagnosisExtras = {
 };
 
 export type DiagnosisRecord = DiagnosisExtras & {
-  id: string;
   created_at: string;
   name: string;
   job_name: string;
@@ -40,7 +39,6 @@ export type DiagnosisRecord = DiagnosisExtras & {
   party_synergy: string;
   story: string;
   answers: number[];
-  share_url?: string;
 };
 
 export type QuestionOption = {

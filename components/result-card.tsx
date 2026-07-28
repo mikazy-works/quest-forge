@@ -1,5 +1,4 @@
 import { JobPortrait } from "@/components/job-portrait";
-import { ShareActions } from "@/components/share-actions";
 import type { DiagnosisRecord } from "@/lib/types";
 
 type ResultCardProps = {
@@ -11,14 +10,6 @@ export function ResultCard({ result }: ResultCardProps) {
   const isSsr = result.rarity === "SSR";
   const cardModifier = isUr ? " result-card--ur" : isSsr ? " result-card--ssr" : "";
   const pillModifier = isUr ? " meta-pill--ur" : isSsr ? " meta-pill--ssr" : "";
-  const rawSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim();
-  const siteUrl = rawSiteUrl
-    ? /^https?:\/\//i.test(rawSiteUrl)
-      ? rawSiteUrl.replace(/\/+$/, "")
-      : `https://${rawSiteUrl.replace(/\/+$/, "")}`
-    : "";
-  const sharePath = result.share_url ?? `/results/${result.id}`;
-  const shareUrl = siteUrl ? `${siteUrl}${sharePath}` : sharePath;
   const formattedCreatedAt = new Intl.DateTimeFormat("ja-JP", {
     timeZone: "Asia/Tokyo",
     year: "numeric",
@@ -47,7 +38,6 @@ export function ResultCard({ result }: ResultCardProps) {
           <span className="meta-pill">属性: {result.element}</span>
           <span className={`meta-pill${pillModifier}`}>レア度: {result.rarity}</span>
           <span className="meta-pill">魂: {result.mbti_type}</span>
-          <span className="meta-pill">共有ID: {result.id.slice(0, 8)}</span>
         </div>
       </div>
 
@@ -62,12 +52,13 @@ export function ResultCard({ result }: ResultCardProps) {
         </section>
 
         <section className="panel">
-          <h3>共有 URL</h3>
-          <p className="share-url">{shareUrl}</p>
-          <ShareActions shareUrl={shareUrl} title={`${result.name}の診断結果`} />
+          <h3>結果を共有するには</h3>
+          <p>
+            この画面を<strong>スクリーンショット</strong>して送ってください。
+          </p>
           <p className="subtle">
-            この URL をそのまま共有すると、同じ結果カードを開けます。
-            結果は保存から30日で自動削除されます。
+            診断結果はサーバーに保存していません。画面を閉じたり再読み込みしたりすると結果は消えるので、
+            残しておきたい場合はスクリーンショットをお願いします。
           </p>
         </section>
       </div>
@@ -153,7 +144,7 @@ export function ResultCard({ result }: ResultCardProps) {
           </p>
         </section>
         <section className="panel">
-          <h4>保存日時</h4>
+          <h4>診断日時</h4>
           <p>{formattedCreatedAt} JST</p>
         </section>
       </div>

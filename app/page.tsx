@@ -66,12 +66,12 @@ export default function HomePage() {
                 <p className="subtle">特定の組み合わせでのみ現れる UR 隠しジョブ。</p>
               </div>
               <div className="preview-card">
-                <h3>Share URL</h3>
-                <p className="subtle">結果ページは URL でそのまま共有可能。</p>
+                <h3>Screenshot Share</h3>
+                <p className="subtle">結果カードはスクリーンショットで共有。</p>
               </div>
               <div className="preview-card">
-                <h3>Supabase Save</h3>
-                <p className="subtle">診断結果を DB に保存して再表示。</p>
+                <h3>No Server Storage</h3>
+                <p className="subtle">診断結果はサーバーに保存しません。</p>
               </div>
               <div className="preview-card">
                 <h3>Game UI</h3>
